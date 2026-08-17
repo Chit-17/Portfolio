@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #050c9c;
+  --color-brand-royal: #3572ef;
+  --color-brand-sky: #3abef9;
+  --color-brand-cyan: #a7e6ff;
+
+  --color-brand-dark-bg: #030717;
+  --color-brand-dark-card: #0b1536;
+  --color-brand-dark-border: rgba(58, 190, 249, 0.2);
+
+  --color-brand-light-bg: #f8fafc;
+  --color-brand-light-card: #ffffff;
+  --color-brand-light-border: rgba(53, 114, 239, 0.15);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-signature: var(--font-agustina), cursive;
+  --font-montserrat: var(--font-montserrat), sans-serif;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #030717;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(53, 114, 239, 0.15);
+  --primary: #3572ef;
+  --primary-dark: #050c9c;
+  --accent: #3abef9;
+  --accent-light: #a7e6ff;
+}
+
+[data-theme="dark"] {
+  --background: #030717;
+  --foreground: #f8fafc;
+  --card-bg: rgba(11, 21, 54, 0.7);
+  --card-border: rgba(58, 190, 249, 0.2);
+  --primary: #3572ef;
+  --primary-dark: #050c9c;
+  --accent: #3abef9;
+  --accent-light: #a7e6ff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.font-agustina {
+  font-family: var(--font-agustina);
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat);
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 rgba(5, 12, 156, 0.1);
+}
+
+/* Custom gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #050c9c 0%, #3572ef 40%, #3abef9 75%, #a7e6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #3572ef 0%, #3abef9 50%, #a7e6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3572ef;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3abef9;
+}
